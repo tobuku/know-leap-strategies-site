@@ -379,27 +379,27 @@
             </div>
           </div>
           <div class="contact-right">
-            <form class="contact-form">
+            <form class="contact-form" action="https://formspree.io/f/mdezeozw" method="POST">
               <div class="form-row">
                 <div class="form-group">
                   <label class="form-label">Name</label>
-                  <input type="text" class="form-input" placeholder="Your name">
+                  <input type="text" name="name" class="form-input" placeholder="Your name">
                   <span class="input-line"></span>
                 </div>
                 <div class="form-group">
                   <label class="form-label">Email</label>
-                  <input type="email" class="form-input" placeholder="you@email.com">
+                  <input type="email" name="email" class="form-input" placeholder="you@email.com">
                   <span class="input-line"></span>
                 </div>
               </div>
               <div class="form-group">
                 <label class="form-label">What needs to go?</label>
-                <textarea class="form-input form-textarea" rows="3" placeholder="Describe the job, the space, or the items..."></textarea>
+                <textarea name="message" class="form-input form-textarea" rows="3" placeholder="Describe the job, the space, or the items..."></textarea>
                 <span class="input-line"></span>
               </div>
               <div class="form-group">
                 <label class="form-label">Anything else we should know?</label>
-                <textarea class="form-input form-textarea" rows="3" placeholder="Stairs, tight access, timeline, special items..."></textarea>
+                <textarea name="details" class="form-input form-textarea" rows="3" placeholder="Stairs, tight access, timeline, special items..."></textarea>
                 <span class="input-line"></span>
               </div>
               <button type="submit" class="btn-submit">
