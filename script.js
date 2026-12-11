@@ -203,51 +203,6 @@ function formatNum(n) {
   return n.toLocaleString('en-US');
 }
 
-// ==========================================
-// BACKGROUND RING ANIMATIONS
-// ==========================================
-if (!reduceMotion) {
-  gsap.to('.bg-ring--1', {
-    x: 70,
-    y: 50,
-    duration: 14,
-    ease: 'sine.inOut',
-    repeat: -1,
-    yoyo: true,
-  });
-
-  gsap.to('.bg-ring--2', {
-    x: -55,
-    y: 70,
-    rotation: 45,
-    duration: 18,
-    ease: 'sine.inOut',
-    repeat: -1,
-    yoyo: true,
-    delay: 2,
-  });
-
-  gsap.to('.bg-ring--3', {
-    x: 45,
-    y: -55,
-    duration: 12,
-    ease: 'sine.inOut',
-    repeat: -1,
-    yoyo: true,
-    delay: 5,
-  });
-
-  gsap.to('.bg-ring--4', {
-    x: -65,
-    y: -45,
-    scale: 1.3,
-    duration: 16,
-    ease: 'sine.inOut',
-    repeat: -1,
-    yoyo: true,
-    delay: 1,
-  });
-}
 
 // ==========================================
 // HERO ENTRANCE ANIMATION
@@ -526,6 +481,7 @@ if (form) {
 
     var btn = form.querySelector('.btn-submit');
     var originalText = btn.querySelector('.btn-text').innerText;
+    btn.disabled = true;
 
     gsap.to(btn, {
       scale: 0.95,
@@ -536,22 +492,32 @@ if (form) {
 
     btn.querySelector('.btn-text').innerText = 'Sending...';
 
-    setTimeout(function () {
-      btn.querySelector('.btn-text').innerText = 'Message Sent!';
-      gsap.to(btn, {
-        background: '#10b981',
-        duration: 0.3,
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' },
+    })
+      .then(function (response) {
+        if (response.ok) {
+          btn.querySelector('.btn-text').innerText = 'Message Sent!';
+          gsap.to(btn, { background: '#10b981', duration: 0.3 });
+          form.reset();
+        } else {
+          btn.querySelector('.btn-text').innerText = 'Error - try again';
+          gsap.to(btn, { background: '#ef4444', duration: 0.3 });
+        }
+      })
+      .catch(function () {
+        btn.querySelector('.btn-text').innerText = 'Error - try again';
+        gsap.to(btn, { background: '#ef4444', duration: 0.3 });
+      })
+      .finally(function () {
+        setTimeout(function () {
+          btn.querySelector('.btn-text').innerText = originalText;
+          gsap.to(btn, { background: '#111111', duration: 0.3 });
+          btn.disabled = false;
+        }, 2000);
       });
-
-      setTimeout(function () {
-        btn.querySelector('.btn-text').innerText = originalText;
-        gsap.to(btn, {
-          background: '#111111',
-          duration: 0.3,
-        });
-        form.reset();
-      }, 2000);
-    }, 1500);
   });
 }
 
