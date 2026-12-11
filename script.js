@@ -203,51 +203,6 @@ function formatNum(n) {
   return n.toLocaleString('en-US');
 }
 
-// ==========================================
-// BACKGROUND RING ANIMATIONS
-// ==========================================
-if (!reduceMotion) {
-  gsap.to('.bg-ring--1', {
-    x: 70,
-    y: 50,
-    duration: 14,
-    ease: 'sine.inOut',
-    repeat: -1,
-    yoyo: true,
-  });
-
-  gsap.to('.bg-ring--2', {
-    x: -55,
-    y: 70,
-    rotation: 45,
-    duration: 18,
-    ease: 'sine.inOut',
-    repeat: -1,
-    yoyo: true,
-    delay: 2,
-  });
-
-  gsap.to('.bg-ring--3', {
-    x: 45,
-    y: -55,
-    duration: 12,
-    ease: 'sine.inOut',
-    repeat: -1,
-    yoyo: true,
-    delay: 5,
-  });
-
-  gsap.to('.bg-ring--4', {
-    x: -65,
-    y: -45,
-    scale: 1.3,
-    duration: 16,
-    ease: 'sine.inOut',
-    repeat: -1,
-    yoyo: true,
-    delay: 1,
-  });
-}
 
 // ==========================================
 // HERO ENTRANCE ANIMATION
